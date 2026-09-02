@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko HP Murah - GadgetStore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo">GadgetStore</h1>
+    <div class="nav-right">
+      <button class="nav-special-btn topup-btn" onclick="openTopUpModal()">💎 Top Up Game</button>
+      <button class="nav-special-btn" onclick="openWheelModal()">🎰 Roda Keberuntungan</button>
+      <button class="nav-special-btn" onclick="openCameraModal()">📸 Blind Test Kamera</button>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      <button class="nav-btn" onclick="toggleWishlistModal()">❤️ Wishlist: <span id="wishlist-count">0</span></button>
+      <button class="cart-btn" onclick="toggleCartModal()">🛒 Keranjang: <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="hero">
+    <h2>Selamat Datang di GadgetStore!</h2>
+    <p>Beli HP impian, uji performa gaming, dan top up diamond game favoritmu dalam satu tempat.</p>
+  </section>
+
+  <!-- Control & Filter Section -->
+  <section class="filter-section container">
+    <div class="filter-group search-box">
+      <input type="text" id="search-input" placeholder="Cari nama HP..." onkeyup="filterAndSortProducts()">
+    </div>
+
+    <div class="filter-group">
+      <select id="filter-merek" onchange="filterAndSortProducts()">
+        <option value="semua">Semua Merek</option>
+        <option value="apple">Apple</option>
+        <option value="samsung">Samsung</option>
+        <option value="xiaomi">Xiaomi</option>
+        <option value="nubia">Nubia</option>
+        <option value="redmagic">Red Magic</option>
+        <option value="infinix">Infinix</option>
+        <option value="asus">ASUS ROG</option>
+        <option value="tecno">Tecno</option>
+        <option value="iqoo">iQOO / Vivo</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <select id="filter-kebutuhan" onchange="filterAndSortProducts()">
+        <option value="semua">Semua Kebutuhan</option>
+        <option value="kamera">Kamera</option>
+        <option value="gaming">Gaming</option>
+        <option value="baterai">Baterai / Tahan Lama</option>
+      </select>
+    </div>
+
+    <div class="filter-group price-filter">
+      <label for="price-range">Harga Max: <b id="price-limit-text">Rp 25.000.000</b></label>
+      <input type="range" id="price-range" min="2000000" max="25000000" step="500000" value="25000000" oninput="filterAndSortProducts()">
+    </div>
+
+    <div class="filter-group">
+      <select id="sort-by" onchange="filterAndSortProducts()">
+        <option value="default">Urutkan: Default</option>
+        <option value="low-high">Harga: Termurah</option>
+        <option value="high-low">Harga: Termahal</option>
+        <option value="name-az">Nama: A - Z</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <main id="produk" class="container">
+    <div class="product-grid" id="product-container"></div>
+  </main>
+
+  <!-- Modal Top Up Game -->
+  <div id="topup-modal" class="modal">
+    <div class="modal-content large-modal">
+      <span class="close-btn" onclick="closeTopUpModal()">&times;</span>
+      <h2>💎 Top Up Game & Voucher</h2>
+      <p class="modal-subtitle">Proses cepat, diamond langsung masuk ke akun game kamu!</p>
+
+      <div class="topup-container mt-15">
+        <!-- 1. Pilih Game -->
+        <div class="topup-step">
+          <h3>1. Pilih Game</h3>
+          <div class="topup-game-selector">
+            <button class="topup-game-btn active" onclick="selectTopUpGame('mlbb', event)">🎮 Mobile Legends</button>
+            <button class="topup-game-btn" onclick="selectTopUpGame('pubg', event)">🔫 PUBG Mobile</button>
+            <button class="topup-game-btn" onclick="selectTopUpGame('genshin', event)">✨ Genshin Impact</button>
+            <button class="topup-game-btn" onclick="selectTopUpGame('ff', event)">🔥 Free Fire</button>
+          </div>
+        </div>
+
+        <!-- 2. ID Akun -->
+        <div class="topup-step mt-15">
+          <h3>2. Masukkan ID Akun</h3>
+          <div class="topup-id-inputs">
+            <input type="text" id="topup-userid" placeholder="User ID (contoh: 12345678)">
+            <input type="text" id="topup-zoneid" placeholder="Zone ID / Server (contoh: 1234)">
+          </div>
+        </div>
+
+        <!-- 3. Pilih Nominal -->
+        <div class="topup-step mt-15">
+          <h3>3. Pilih Nominal Top Up</h3>
+          <div class="topup-grid" id="topup-items-grid"></div>
+        </div>
+
+        <div class="topup-summary mt-15">
+          <p>Item Dipilih: <strong id="selected-topup-item-text">-</strong></p>
+          <h3>Total: <span id="selected-topup-price">Rp 0</span></h3>
+          <button class="checkout-btn mt-10" onclick="checkoutTopUpWA()">Beli Top Up via WhatsApp 💬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Simulator Gaming -->
+  <div id="simulator-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeSimulatorModal()">&times;</span>
+      <h2 id="sim-phone-name">Simulasi Gaming FPS & Thermal</h2>
+      <p class="modal-subtitle">Pilih game untuk melihat estimasi performa real-time HP ini:</p>
+
+      <div class="game-selector">
+        <button onclick="runGamingSim('genshin')">🎮 Genshin Impact</button>
+        <button onclick="runGamingSim('mlbb')">⚔️ Mobile Legends</button>
+        <button onclick="runGamingSim('pubg')">🔫 PUBG Mobile</button>
+      </div>
+
+      <div class="sim-dashboard">
+        <div class="sim-card">
+          <h4>Estimasi FPS</h4>
+          <div class="sim-value" id="sim-fps">-- FPS</div>
+        </div>
+        <div class="sim-card">
+          <h4>Setelan Grafis</h4>
+          <div class="sim-value" id="sim-graphic">--</div>
+        </div>
+        <div class="sim-card">
+          <h4>Suhu (1 Jam Game)</h4>
+          <div class="sim-value" id="sim-temp">-- °C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Blind Test Kamera -->
+  <div id="camera-modal" class="modal">
+    <div class="modal-content large-modal">
+      <span class="close-btn" onclick="closeCameraModal()">&times;</span>
+      <h2>📸 Blind Test Perbandingan Kamera</h2>
+      <p>Geser garis separator untuk membandingkan hasil jepretan Low-Light secara langsung.</p>
+      
+      <div class="comparison-slider" id="comparison-slider">
+        <div class="img-wrapper before-img">
+          <img src="img/iphone-15-pro-max.jpg" alt="Hasil HP A">
+          <span class="img-label">iPhone 15 Pro Max</span>
+        </div>
+        <div class="img-wrapper after-img">
+          <img src="img/samsung-galaxy-s24-ultra.jpg" alt="Hasil HP B">
+          <span class="img-label">Samsung S24 Ultra</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="slider-control" oninput="moveComparisonSlider(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Spin Wheel -->
+  <div id="wheel-modal" class="modal">
+    <div class="modal-content text-center">
+      <span class="close-btn" onclick="closeWheelModal()">&times;</span>
+      <h2>🎰 Spin The Wheel</h2>
+      <p>Putar roda keberuntungan untuk mendapatkan diskon rahasia!</p>
+      
+      <div class="wheel-container">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-section" style="--i:1;--clr:#ff4757;"><span>10%</span></div>
+          <div class="wheel-section" style="--i:2;--clr:#2ed573;"><span>5%</span></div>
+          <div class="wheel-section" style="--i:3;--clr:#1e90ff;"><span>15%</span></div>
+          <div class="wheel-section" style="--i:4;--clr:#ffa502;"><span>20%</span></div>
+        </div>
+      </div>
+      
+      <button class="btn-spin" id="spin-btn" onclick="spinWheel()">PUTAR RODA!</button>
+      <p id="wheel-result" class="coupon-msg mt-10"></p>
+    </div>
+  </div>
+
+  <!-- Modal Keranjang Belanja & Smart Bundle Builder -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="toggleCartModal()">&times;</span>
+      <h2>Keranjang Belanja</h2>
+      
+      <div id="cart-items" class="cart-items">
+        <p class="empty-msg">Keranjang kamu masih kosong.</p>
+      </div>
+
+      <!-- Smart Bundle Builder -->
+      <div class="bundle-builder">
+        <h3>⚡ Smart Bundle Hemat (Tambah Aksesori):</h3>
+        <label><input type="checkbox" id="bundle-tws" onchange="updateBundleDiscount()"> TWS Wireless (+Rp 250.000)</label><br>
+        <label><input type="checkbox" id="bundle-charger" onchange="updateBundleDiscount()"> Fast Charger 65W (+Rp 150.000)</label>
+      </div>
+
+      <!-- Promo Section -->
+      <div class="coupon-section mt-15">
+        <input type="text" id="coupon-input" placeholder="Kode Promo">
+        <button onclick="applyCoupon()">Gunakan</button>
+      </div>
+      <p id="coupon-message" class="coupon-msg"></p>
+
+      <div class="cart-footer">
+        <div class="price-breakdown">
+          <p>Subtotal HP: <span id="cart-subtotal">Rp 0</span></p>
+          <p>Tambahan Aksesori: <span id="cart-bundle-price">Rp 0</span></p>
+          <p>Diskon: <span id="cart-discount">- Rp 0</span></p>
+          <h3>Total: <span id="cart-total">Rp 0</span></h3>
+        </div>
+        <button class="checkout-btn" onclick="checkoutWA()">Checkout via WhatsApp 💬</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Wishlist -->
+  <div id="wishlist-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="toggleWishlistModal()">&times;</span>
+      <h2>Daftar Wishlist Saya ❤️</h2>
+      <div id="wishlist-items" class="cart-items"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Pesanan berhasil ditambahkan!</div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 GadgetStore. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

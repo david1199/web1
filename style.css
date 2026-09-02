@@ -1,0 +1,346 @@
+:root {
+  --bg-color: #f4f6f9;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --text-muted: #6c757d;
+  --navbar-bg: #1a1d20;
+  --primary-color: #0d6efd;
+  --border-color: #e0e0e0;
+  --pros-bg: #f8f9fa;
+}
+
+body.dark-mode {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --navbar-bg: #0d0d0d;
+  --border-color: #333333;
+  --pros-bg: #2a2a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--navbar-bg);
+  color: #fff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-btn, .nav-btn, .cart-btn, .nav-special-btn {
+  background-color: #2b3035;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.nav-special-btn {
+  background: linear-gradient(45deg, #ff4757, #ffa502);
+}
+
+.nav-special-btn.topup-btn {
+  background: linear-gradient(45deg, #00d2d3, #54a0ff);
+}
+
+.theme-btn:hover, .nav-btn:hover, .cart-btn:hover {
+  background-color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+/* Filter Section */
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px auto;
+  align-items: center;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-group input[type="text"], .filter-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 8px;
+}
+
+.price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border-color);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.stock-badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.in-stock { background-color: #d1e7dd; color: #0f5132; }
+.low-stock { background-color: #fff3cd; color: #664d03; }
+
+.wishlist-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  opacity: 0.4;
+}
+
+.wishlist-btn.active { opacity: 1; }
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.swatch.active {
+  border-color: var(--primary-color);
+}
+
+.rating { font-size: 0.85rem; color: #ffc107; margin-bottom: 5px; }
+.specs { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+
+.badge-kebutuhan {
+  display: inline-block;
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.pros-cons {
+  background-color: var(--pros-bg);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.pros-cons ul { padding-left: 18px; }
+
+.btn-sim {
+  background-color: #20c997;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  width: 100%;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.btn-buy {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.large-modal { max-width: 700px; }
+.text-center { text-align: center; }
+
+.close-btn {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Top Up Modal Styling */
+.topup-game-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.topup-game-btn { flex: 1; min-width: 120px; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--pros-bg); color: var(--text-color); cursor: pointer; font-weight: 600; }
+.topup-game-btn.active { border-color: #00d2d3; background-color: #e6f9f9; color: #00838f; }
+body.dark-mode .topup-game-btn.active { background-color: #004d40; color: #e0f2f1; }
+.topup-id-inputs { display: flex; gap: 10px; margin-top: 10px; }
+.topup-id-inputs input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); }
+.topup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+.topup-card { background: var(--pros-bg); border: 2px solid var(--border-color); border-radius: 8px; padding: 12px 8px; text-align: center; cursor: pointer; transition: all 0.2s; }
+.topup-card:hover { border-color: #00d2d3; }
+.topup-card.selected { border-color: #00d2d3; background-color: rgba(0, 210, 211, 0.15); font-weight: bold; }
+.topup-card .item-name { font-size: 0.85rem; margin-bottom: 5px; }
+.topup-card .item-price { font-size: 0.9rem; color: var(--primary-color); font-weight: bold; }
+.topup-summary { background: var(--pros-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+
+/* Simulator Dashboard */
+.game-selector { display: flex; gap: 8px; margin: 15px 0; }
+.game-selector button { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); cursor: pointer; background-color: var(--pros-bg); color: var(--text-color); }
+.sim-dashboard { display: flex; gap: 10px; margin-top: 15px; }
+.sim-card { flex: 1; background: var(--pros-bg); padding: 12px; border-radius: 8px; text-align: center; }
+.sim-value { font-size: 1.1rem; font-weight: bold; color: var(--primary-color); margin-top: 5px; }
+
+/* Blind Test Comparison Slider */
+.comparison-slider { position: relative; width: 100%; height: 320px; overflow: hidden; border-radius: 8px; margin-top: 15px; }
+.img-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.before-img { width: 50%; z-index: 2; overflow: hidden; border-right: 3px solid #fff; }
+.before-img img { width: 700px; max-width: none; }
+.img-label { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+.after-img .img-label { left: auto; right: 10px; }
+.slider-control { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; z-index: 3; cursor: ew-resize; }
+
+/* Wheel Modal */
+.wheel-container { position: relative; width: 200px; height: 200px; margin: 20px auto; }
+.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: #ff4757; z-index: 10; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--navbar-bg); position: relative; overflow: hidden; transition: transform 3s cubic-bezier(0.1, 2.7, 0.58, 1); }
+.wheel-section { position: absolute; width: 50%; height: 50%; transform-origin: 100% 100%; background: var(--clr); display: flex; align-items: center; justify-content: center; }
+.wheel-section span { transform: rotate(45deg); color: white; font-weight: bold; }
+.btn-spin { background-color: #2ed573; color: white; border: none; padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+/* Bundle Builder */
+.bundle-builder { background: var(--pros-bg); padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 0.85rem; }
+
+/* Cart Styling */
+.cart-items { margin: 20px 0; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+.cart-item-actions button { padding: 2px 8px; margin-left: 4px; cursor: pointer; }
+.coupon-section { display: flex; gap: 10px; }
+.coupon-section input { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); }
+.coupon-section button { padding: 8px 15px; background-color: #1a1d20; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.price-breakdown p, .price-breakdown h3 { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.checkout-btn { width: 100%; background-color: #25D366; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 15px; }
+
+/* Toast */
+.toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 12px; position: fixed; z-index: 2000; right: 30px; bottom: 30px; }
+.toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+@keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+@keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+footer { text-align: center; padding: 20px; background-color: var(--navbar-bg); color: #fff; margin-top: 30px; }
+.mt-10 { margin-top: 10px; }
+.mt-15 { margin-top: 15px; }
